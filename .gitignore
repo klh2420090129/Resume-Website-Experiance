@@ -57,3 +57,6 @@ Desktop.ini
 *.njsproj
 *.sln
 *.sw?
+
+# Private Source Material (never track or publish)
+/private/
