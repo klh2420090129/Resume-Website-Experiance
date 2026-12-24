@@ -24,7 +24,7 @@
   position: absolute;
   inset: 0;
   background-color: #06090e;
-  background-image: url('/assets/environments/systems-observatory-wall.webp');
+  background-image: var(--asset-systems-wall);
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -37,7 +37,7 @@
   bottom: 2%;
   width: min(760px, 60vw);
   aspect-ratio: 2 / 1;
-  background-image: url('/assets/environments/systems-architectural-drafting.svg');
+  background-image: var(--asset-systems-drafting);
   background-size: contain;
   background-position: right bottom;
   background-repeat: no-repeat;
@@ -193,8 +193,8 @@
   background-image:
     linear-gradient(90deg, rgba(6, 9, 14, 0.84) 0%, rgba(6, 9, 14, 0.62) 44%, rgba(6, 9, 14, 0.28) 76%, rgba(6, 9, 14, 0.44) 100%),
     linear-gradient(180deg, rgba(6, 9, 14, 0.42) 0%, rgba(6, 9, 14, 0.08) 42%, rgba(6, 9, 14, 0.68) 100%),
-    url('/assets/environments/systems-architectural-drafting.svg'),
-    url('/assets/environments/systems-observatory-hero.webp');
+    var(--asset-systems-drafting),
+    var(--asset-systems-hero);
   background-size:
     100% 100%,
     100% 100%,
@@ -1411,7 +1411,7 @@
   .introSection {
     background-image:
       linear-gradient(180deg, rgba(6, 9, 14, 0.72) 0%, rgba(6, 9, 14, 0.82) 55%, rgba(6, 9, 14, 0.92) 100%),
-      url('/assets/environments/systems-observatory-hero.webp');
+      var(--asset-systems-hero);
     background-size: 100% 100%, cover;
     background-position: 0 0, 74% 40%;
   }

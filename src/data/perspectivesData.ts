@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assetUrl';
 export interface ReflectionEntry {
   id: string;
   numeral: string;
@@ -121,7 +122,7 @@ export const EXHIBITION_PIECES: ExhibitionPiece[] = [
     title: 'Horizon Study I',
     proportion: 'wide',
     proportionLabel: '21:9 PANORAMA',
-    src: '/assets/perspectives/exhibition-horizon-01.webp',
+    src: assetUrl('assets/perspectives/exhibition-horizon-01.webp'),
     width: 1680,
     height: 720,
     alt: 'Panoramic 21:9 horizon study with winding river and distant mountains',
@@ -132,7 +133,7 @@ export const EXHIBITION_PIECES: ExhibitionPiece[] = [
     title: 'Vertical Fragment',
     proportion: 'tall',
     proportionLabel: '3:4 PORTRAIT',
-    src: '/assets/perspectives/exhibition-vertical-02.webp',
+    src: assetUrl('assets/perspectives/exhibition-vertical-02.webp'),
     width: 900,
     height: 1200,
     alt: 'Portrait 3:4 architectural fragment study',
@@ -143,7 +144,7 @@ export const EXHIBITION_PIECES: ExhibitionPiece[] = [
     title: 'Stillness Study',
     proportion: 'square',
     proportionLabel: '4:3 LANDSCAPE',
-    src: '/assets/perspectives/exhibition-stillness-03.webp',
+    src: assetUrl('assets/perspectives/exhibition-stillness-03.webp'),
     width: 1200,
     height: 900,
     alt: 'Landscape 4:3 stillness study',

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { DepthLevel, FeaturedProject } from '../../../data/systemsData';
 import styles from '../../../pages/CaseStudyPage.module.css';
 import { SystemsSchematic } from '../SystemsSchematics';
+import { assetUrl } from '../../../utils/assetUrl';
 import {
   BoundaryNotice,
   DepthProse,
@@ -28,7 +29,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ts-authentic',
     plateCode: 'PLATE 01',
     title: 'Scenario 01: AUTHENTIC Baseline',
-    src: '/assets/systems/trustseal-authentic.webp',
+    src: assetUrl('assets/systems/trustseal-authentic.webp'),
     alt: 'TrustSeal verifying Scenario 01 unmodified document as AUTHENTIC with valid Root CA chain and SHA-512 match',
     caption:
       'Scenario 01 (Unmodified Bytes): SHA-512 digest, RSA-PSS signature, and X.509 certificate chain under simulated 4096-bit Root CA resolve to AUTHENTIC.',
@@ -39,7 +40,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ts-tamper',
     plateCode: 'PLATE 02',
     title: 'Scenario 02: 1-Byte Tampered Avalanche',
-    src: '/assets/systems/trustseal-tamper.webp',
+    src: assetUrl('assets/systems/trustseal-tamper.webp'),
     alt: 'TrustSeal catching a single-byte document mutation with TAMPER DETECTED verdict and diverged SHA-512 digest',
     caption:
       'Scenario 02 (1-Byte Mutation): Single-byte payload edit triggers complete SHA-512 digest divergence and strict RSA-PSS rejection (TAMPER_DETECTED).',
@@ -50,7 +51,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ts-audit',
     plateCode: 'PLATE 03',
     title: 'SQLite OperationAudit Forensic Log',
-    src: '/assets/systems/trustseal-audit.webp',
+    src: assetUrl('assets/systems/trustseal-audit.webp'),
     alt: 'TrustSeal SQLite OperationAudit history recording 15 sandbox verification operations without exposing private keys',
     caption:
       'SQLAlchemy OperationAudit log tracking 15 verification executions across CSV/JSON export paths with zero private key exposure.',

@@ -9,6 +9,7 @@ import {
   type TransitionSignature,
 } from './motionConfig';
 import { RouteTransitionContext } from './routeTransitionContext';
+import { stripBasePath } from '../utils/assetUrl';
 import {
   computeStoneGateGeometry,
   measureLiveStoneGateOptions,
@@ -117,10 +118,12 @@ export const RouteTransitionProvider: React.FC<RouteTransitionProviderProps> = (
         return;
       }
       if (url.origin !== window.location.origin) return;
-      if (url.pathname === window.location.pathname) return;
+      const targetPath = stripBasePath(url.pathname);
+      const currentPath = stripBasePath(window.location.pathname);
+      if (targetPath === currentPath) return;
 
-      const fromMeta = getRouteMeta(window.location.pathname);
-      const toMeta = getRouteMeta(url.pathname);
+      const fromMeta = getRouteMeta(currentPath);
+      const toMeta = getRouteMeta(targetPath);
       const isSystemsToPersp =
         (fromMeta.env === 'systems' || fromMeta.env === 'dossier') &&
         toMeta.env === 'perspectives';
@@ -135,7 +138,7 @@ export const RouteTransitionProvider: React.FC<RouteTransitionProviderProps> = (
         (toMeta.env === 'systems' || toMeta.env === 'dossier');
 
       if (isSystemsToPersp || isPerspToSystems || isSystemsToResume || isResumeToSystems) {
-        pendingSnapshotRef.current = captureWorldCrossSnapshot(window.location.pathname);
+        pendingSnapshotRef.current = captureWorldCrossSnapshot(currentPath);
       }
     };
 

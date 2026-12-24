@@ -29,7 +29,7 @@
   position: absolute;
   inset: 0;
   background-color: #0b0a09;
-  background-image: url('/assets/environments/resume-archival-desk.webp');
+  background-image: var(--asset-resume-desk);
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -38,7 +38,7 @@
 .envDeskRuler {
   position: absolute;
   inset: 0;
-  background-image: url('/assets/environments/resume-desk-ruler.svg');
+  background-image: var(--asset-resume-ruler);
   background-size: 100% 100%;
   background-position: center center;
   background-repeat: no-repeat;

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { CompilerProject, DepthLevel } from '../../../data/systemsData';
 import styles from '../../../pages/CaseStudyPage.module.css';
 import { SystemsSchematic } from '../SystemsSchematics';
+import { assetUrl } from '../../../utils/assetUrl';
 import {
   BoundaryNotice,
   DepthProse,
@@ -29,7 +30,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'cf-cfg',
     plateCode: 'PLATE 01',
     title: 'Loops (While) CFG Inspector (Blocks: 4, Edges: 4)',
-    src: '/assets/systems/codeflow-cfg.webp',
+    src: assetUrl('assets/systems/codeflow-cfg.webp'),
     alt: 'CodeFlow Web IDE rendering Loops While execution output 0 through 4 and a 4-block Control Flow Graph',
     caption:
       'Loops (While) preset showing execution trace (0..4), 8 consolidated Web IDE header pills, and CFG Inspector (Blocks: 4, Edges: 4).',
@@ -40,7 +41,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'cf-opt',
     plateCode: 'PLATE 02',
     title: 'Arithmetic Operations Optimizer Diff (7 -> 4 TAC, -42.86%)',
-    src: '/assets/systems/codeflow-optimizer.webp',
+    src: assetUrl('assets/systems/codeflow-optimizer.webp'),
     alt: 'CodeFlow Optimized TAC Inspector showing reduction from 7 to 4 instructions (-42.86%) with step explanations',
     caption:
       'Arithmetic Operations preset: Constant Propagation and Folding shrink TAC from 7 instructions to 4 (-42.86% in this example) with OptimizationStep trace logs.',
@@ -51,7 +52,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'cf-vm',
     plateCode: 'PLATE 03',
     title: 'Custom Stack VM Bytecode & Frame Execution (Zero eval())',
-    src: '/assets/systems/codeflow-vm.webp',
+    src: assetUrl('assets/systems/codeflow-vm.webp'),
     alt: 'CodeFlow VM Inspector displaying instruction pointer, stack bytecode opcodes, operand stack, and scoped memory',
     caption:
       'Custom Stack VirtualMachine executing PUSH/LOAD/STORE/JMP bytecode step by step without calling Python eval().',

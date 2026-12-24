@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { DepthLevel, FeaturedProject } from '../../../data/systemsData';
 import styles from '../../../pages/CaseStudyPage.module.css';
 import { SystemsSchematic } from '../SystemsSchematics';
+import { assetUrl } from '../../../utils/assetUrl';
 import {
   BoundaryNotice,
   DepthProse,
@@ -28,7 +29,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ldw-perception',
     plateCode: 'PLATE 01',
     title: 'Camera Perception Lab (Sobel/Canny + UNet-Depthwise-Small)',
-    src: '/assets/systems/ldw-lka-perception.webp',
+    src: assetUrl('assets/systems/ldw-lka-perception.webp'),
     alt: 'LDW and LKA Simulator Camera Perception Lab displaying Sobel/Canny fitting and ONNX Runtime Web UNet-Depthwise-Small overlay',
     caption:
       'Camera Perception Lab pairing classical Canny/Sobel polynomial fitting with optional ONNX Runtime Web U-Net segmentation diagnostics.',
@@ -39,7 +40,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ldw-hud',
     plateCode: 'PLATE 02',
     title: 'Live Demo 2 Closed-Loop LKA HUD',
-    src: '/assets/systems/ldw-lka-hud.webp',
+    src: assetUrl('assets/systems/ldw-lka-hud.webp'),
     alt: 'LDW and LKA Web Simulator HUD in Demo 2 LKA mode displaying +0.98m offset, -5.0 degree steering intervention, and 0.00s TTLC alert',
     caption:
       'Live Demo 2 (LKA): +0.98 m lateral offset, -5.0 deg closed-loop steering intervention, and 0.00 s TTLC departure breach alert in browser SIL mode.',

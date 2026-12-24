@@ -25,7 +25,7 @@
   background-image:
     radial-gradient(ellipse 74% 62% at 50% 48%, rgba(0, 148, 198, 0.12) 0%, rgba(6, 9, 14, 0.72) 66%, rgba(4, 6, 10, 0.94) 100%),
     linear-gradient(180deg, rgba(5, 8, 12, 0.68) 0%, rgba(6, 10, 16, 0.42) 48%, rgba(5, 8, 12, 0.78) 100%),
-    url('/assets/environments/systems-observatory-hero.webp');
+    var(--asset-systems-hero);
   background-size: 100% 100%, 100% 100%, cover;
   background-position: 0 0, 0 0, center center;
   box-shadow: 0 28px 72px rgba(0, 0, 0, 0.56);

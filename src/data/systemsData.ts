@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assetUrl';
 export type DepthLevel = 'understand' | 'explore' | 'investigate';
 
 export type AttributionKind = 'collaborative' | 'solo' | 'mixed';
@@ -145,14 +146,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Email dispatch defaults to Ethereal test SMTP (smtp.ethereal.email) unless production SMTP credentials are configured.',
     ],
     visualPlateLabel: 'FLAGSHIP APPLICATION CAPTURE // FORM-TO-FLOW',
-    heroImage: '/assets/systems/form-to-flow-hero.webp',
+    heroImage: assetUrl('assets/systems/form-to-flow-hero.webp'),
     heroWidth: 1440,
     heroHeight: 900,
     evidenceImages: [
       {
         id: 'overview',
         tabLabel: '01 Landing & Pass Preview',
-        src: '/assets/systems/form-to-flow-hero.webp',
+        src: assetUrl('assets/systems/form-to-flow-hero.webp'),
         alt: 'Form-To-Flow event management hero interface showing registration and sample QR pass flow',
         caption:
           'Public landing preview with sample TechFest 2026 pass card (fictional attendee fixture; UI badge shows "Live Sync" text while backend supports XLSX upload).',
@@ -162,7 +163,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       {
         id: 'scanner',
         tabLabel: '02 QR Check-In Scanner',
-        src: '/assets/systems/form-to-flow-scanner.webp',
+        src: assetUrl('assets/systems/form-to-flow-scanner.webp'),
         alt: 'Form-To-Flow Ticket Scanner view for live QR camera and image-file verification',
         caption:
           'Door check-in scanner workspace supporting live camera scanning (html5-qrcode) and pass image verification.',
@@ -172,7 +173,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       {
         id: 'import',
         tabLabel: '03 Bulk Sheet Import',
-        src: '/assets/systems/form-to-flow-import.webp',
+        src: assetUrl('assets/systems/form-to-flow-import.webp'),
         alt: 'Form-To-Flow attendee import card for .csv, .xlsx, and .xls files',
         caption:
           'One-way spreadsheet ingestion pipeline parsing uploaded .csv/.xlsx/.xls files via SheetJS into PostgreSQL Attendee rows.',
@@ -264,14 +265,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     visualPlateLabel: 'ARCHITECTURE SCOPE // SPRING GATEWAY · KAFKA · OR-TOOLS CP-SAT · JAVA VALIDATOR',
     schematicKey: 'hazardous-cargo',
-    heroImage: '/assets/systems/hazardous-cargo-3d.webp',
+    heroImage: assetUrl('assets/systems/hazardous-cargo-3d.webp'),
     heroWidth: 2074,
     heroHeight: 1166,
     evidenceImages: [
       {
         id: 'viewer-3d',
         tabLabel: '3D Cargo Viewport',
-        src: '/assets/systems/hazardous-cargo-3d.webp',
+        src: assetUrl('assets/systems/hazardous-cargo-3d.webp'),
         alt: 'Hazardous Cargo Planning Platform 3D Three.js container viewport with Class 3 and Class 1 cargo blocks',
         caption:
           'Interactive WebGL Three.js 40ft container viewport with synthetic planner@soa8.org RBAC session.',
@@ -281,7 +282,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       {
         id: 'segregation-gate',
         tabLabel: 'Segregation Rejection',
-        src: '/assets/systems/hazardous-cargo-segregation.webp',
+        src: assetUrl('assets/systems/hazardous-cargo-segregation.webp'),
         alt: 'Independent 3D Validation Engine showing critical CMV-HAZ-1-3 segregation violation',
         caption:
           'Independent Java validator rejecting Class 3 vs Class 1 cargo at 1158 mm (< 3000 mm under rule CMV-HAZ-1-3).',
@@ -369,14 +370,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     visualPlateLabel: 'TRUST PIPELINE // SHA-512 · RSA-PSS · SIMULATED 4096-BIT X.509 ROOT CA',
     schematicKey: 'trustseal',
-    heroImage: '/assets/systems/trustseal-authentic.webp',
+    heroImage: assetUrl('assets/systems/trustseal-authentic.webp'),
     heroWidth: 1440,
     heroHeight: 900,
     evidenceImages: [
       {
         id: 'authentic',
         tabLabel: 'Scenario 01: AUTHENTIC',
-        src: '/assets/systems/trustseal-authentic.webp',
+        src: assetUrl('assets/systems/trustseal-authentic.webp'),
         alt: 'TrustSeal Demo Mode verifying Scenario 01 as AUTHENTIC with trusted Root CA and SHA-512 digest',
         caption:
           'Isolated sandbox run: Scenario 01 verifies unaltered bytes (AUTHENTIC, RSA-PSS valid, Alice Demo Signer).',
@@ -386,7 +387,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       {
         id: 'tampered',
         tabLabel: 'Scenario 02: TAMPERED',
-        src: '/assets/systems/trustseal-tamper.webp',
+        src: assetUrl('assets/systems/trustseal-tamper.webp'),
         alt: 'TrustSeal Demo Mode catching a 1-byte mutation with TAMPER DETECTED verdict and avalanche SHA-512 hash',
         caption:
           'Scenario 02 detects a 1-byte document change via SHA-512 avalanche mismatch and RSA-PSS rejection.',
@@ -476,14 +477,14 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     visualPlateLabel: 'SIL CONTROL LOOP // PERCEPTION · ARBITRATION · TTLC · BOUNDED PD STEERING',
     schematicKey: 'ldw-lka',
-    heroImage: '/assets/systems/ldw-lka-hud.webp',
+    heroImage: assetUrl('assets/systems/ldw-lka-hud.webp'),
     heroWidth: 1440,
     heroHeight: 900,
     evidenceImages: [
       {
         id: 'lka-hud',
         tabLabel: 'Live Demo 2 (LKA HUD)',
-        src: '/assets/systems/ldw-lka-hud.webp',
+        src: assetUrl('assets/systems/ldw-lka-hud.webp'),
         alt: 'LDW and LKA Web Simulator HUD in Demo 2 LKA mode showing +0.98m offset, -5.0 degree steering intervention, and TTLC breach alert',
         caption:
           'Live Demo 2 (LKA): +0.98 m lateral offset, -5.0 deg closed-loop steering intervention, 0.00 s TTLC departure alert.',
@@ -709,7 +710,7 @@ export const COMPILER_SPOTLIGHT: CompilerProject[] = [
       {
         id: 'cfg-trace',
         tabLabel: 'CFG Inspector',
-        src: '/assets/systems/codeflow-cfg.webp',
+        src: assetUrl('assets/systems/codeflow-cfg.webp'),
         alt: 'CodeFlow live IDE displaying Loops (While) execution output and 4-block Control Flow Graph',
         caption:
           'Loops (While) preset showing execution output (0..4), 8 consolidated IDE stage indicators, and CFG Inspector (Blocks: 4, Edges: 4).',
@@ -719,7 +720,7 @@ export const COMPILER_SPOTLIGHT: CompilerProject[] = [
       {
         id: 'optimizer-trace',
         tabLabel: 'Optimizer (-42.86%)',
-        src: '/assets/systems/codeflow-optimizer.webp',
+        src: assetUrl('assets/systems/codeflow-optimizer.webp'),
         alt: 'CodeFlow Optimized TAC Inspector showing 7 to 4 instruction reduction (-42.86%) and step explanations',
         caption:
           'Arithmetic Operations preset: Constant Propagation + Folding reduce TAC instructions from 7 to 4 (-42.86% in this example) with per-step explanations.',
@@ -729,7 +730,7 @@ export const COMPILER_SPOTLIGHT: CompilerProject[] = [
       {
         id: 'vm-trace',
         tabLabel: 'Stack VM Trace',
-        src: '/assets/systems/codeflow-vm.webp',
+        src: assetUrl('assets/systems/codeflow-vm.webp'),
         alt: 'CodeFlow VM Inspector displaying instruction pointer, PUSH/STORE/JMP bytecode, operand stack, and memory frame state',
         caption:
           'Custom Stack VirtualMachine executing emitted bytecode step by step without Python eval().',
@@ -841,7 +842,7 @@ export const COMPILER_SPOTLIGHT: CompilerProject[] = [
       {
         id: 'backpatch-log',
         tabLabel: 'Backpatching Log',
-        src: '/assets/systems/threeaddrgen-backpatch.webp',
+        src: assetUrl('assets/systems/threeaddrgen-backpatch.webp'),
         alt: 'ThreeAddrGen lab showing 04_boolean_short_circuit.c with 16 chronological makelist, merge, and backpatch steps',
         caption:
           '04_boolean_short_circuit.c compiling into 13 TAC instructions with 16-row makelist / merge / backpatch execution log.',
@@ -851,7 +852,7 @@ export const COMPILER_SPOTLIGHT: CompilerProject[] = [
       {
         id: 'tac-quads',
         tabLabel: 'TAC Quadruples',
-        src: '/assets/systems/threeaddrgen-tac.webp',
+        src: assetUrl('assets/systems/threeaddrgen-tac.webp'),
         alt: 'ThreeAddrGen Three-Address Code panel showing color-coded instructions (0) through (12) halt',
         caption:
           'Short-circuit control flow lowered into contiguous 0-based quadruples with resolved forward jump targets.',
@@ -1131,7 +1132,7 @@ export const ADDITIONAL_WORK: ArchivedExploration[] = [
       {
         id: 'mlops',
         tabLabel: '5-Fold CV Confusion Matrix',
-        src: '/assets/systems/story-analyzer-mlops.webp',
+        src: assetUrl('assets/systems/story-analyzer-mlops.webp'),
         alt: 'User Story Analyzer MLOps page showing 90.00% CV accuracy, 90.25% Macro F1, and 40/36/32 out-of-fold confusion matrix',
         caption:
           '5-fold stratified out-of-fold evaluation across 120 synthetic/curated stories: 90.00% CV accuracy, 90.25% Macro F1.',
@@ -1141,7 +1142,7 @@ export const ADDITIONAL_WORK: ArchivedExploration[] = [
       {
         id: 'analyzer-run',
         tabLabel: 'Ambiguous Story Run',
-        src: '/assets/systems/story-analyzer-eval.webp',
+        src: assetUrl('assets/systems/story-analyzer-eval.webp'),
         alt: 'User Story Analyzer scoring a synthetic vague story at 83.0/100 GOOD while flagging non-measurable term quickly and revealing formatting edge cases',
         caption:
           'Synthetic run flagging non-measurable term "quickly", 23.8 MEDIUM risk, and visibly surfacing the unformatted template edge case.',

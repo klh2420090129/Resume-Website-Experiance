@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { CompilerProject, DepthLevel } from '../../../data/systemsData';
 import styles from '../../../pages/CaseStudyPage.module.css';
 import { SystemsSchematic } from '../SystemsSchematics';
+import { assetUrl } from '../../../utils/assetUrl';
 import {
   BoundaryNotice,
   DepthProse,
@@ -28,7 +29,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'tag-ast',
     plateCode: 'PLATE 01',
     title: 'Parsed AST Tree (04_boolean_short_circuit.c)',
-    src: '/assets/systems/threeaddrgen-ast.webp',
+    src: assetUrl('assets/systems/threeaddrgen-ast.webp'),
     alt: 'ThreeAddrGen lab showing parsed Abstract Syntax Tree for 04_boolean_short_circuit.c',
     caption:
       '04_boolean_short_circuit.c parsed into an Abstract Syntax Tree before branching into parallel Postfix and SDT attribute passes.',
@@ -39,7 +40,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'tag-tac',
     plateCode: 'PLATE 02',
     title: 'Contiguous 0-Based TAC Quadruples (13 Instructions)',
-    src: '/assets/systems/threeaddrgen-tac.webp',
+    src: assetUrl('assets/systems/threeaddrgen-tac.webp'),
     alt: 'ThreeAddrGen TAC panel displaying 13 color-coded instructions from index (0) through (12) halt',
     caption:
       '13 contiguous Three-Address Code quadruples ((0) through (12) halt) with resolved boolean short-circuit jump targets.',
@@ -50,7 +51,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'tag-backpatch',
     plateCode: 'PLATE 03',
     title: '16-Row Chronological Backpatching Log',
-    src: '/assets/systems/threeaddrgen-backpatch.webp',
+    src: assetUrl('assets/systems/threeaddrgen-backpatch.webp'),
     alt: 'ThreeAddrGen Backpatching Log showing 16 chronological makelist, merge, and backpatch trace steps',
     caption:
       'Chronological 16-row execution trace capturing makelist(i), merge(p1, p2), and forward-target backpatch(p, target) mutations.',

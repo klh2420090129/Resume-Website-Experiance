@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { DepthLevel, FeaturedProject } from '../../../data/systemsData';
 import styles from '../../../pages/CaseStudyPage.module.css';
+import { assetUrl } from '../../../utils/assetUrl';
 import {
   BoundaryNotice,
   DepthProse,
@@ -27,7 +28,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ftf-hero',
     plateCode: 'PLATE 01',
     title: 'Landing Workspace & Sample Pass Composition',
-    src: '/assets/systems/form-to-flow-hero.webp',
+    src: assetUrl('assets/systems/form-to-flow-hero.webp'),
     alt: 'Form-To-Flow event workspace preview with sample TechFest 2026 QR pass composition',
     caption:
       'Public event workspace displaying sample TechFest 2026 QR pass card (UI badge reads "Live Sync" while spreadsheet ingestion executes 1-way file parsing).',
@@ -38,7 +39,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ftf-import',
     plateCode: 'PLATE 02',
     title: 'One-Way CSV / XLSX Guest Ingestion',
-    src: '/assets/systems/form-to-flow-import.webp',
+    src: assetUrl('assets/systems/form-to-flow-import.webp'),
     alt: 'Form-To-Flow spreadsheet ingestion panel supporting CSV, XLSX, and XLS uploads',
     caption:
       'One-way spreadsheet ingestion pipeline parsing uploaded .csv, .xlsx, and .xls files via SheetJS into PostgreSQL Attendee rows.',
@@ -49,7 +50,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'ftf-scanner',
     plateCode: 'PLATE 03',
     title: 'Venue Door QR Check-In Scanner',
-    src: '/assets/systems/form-to-flow-scanner.webp',
+    src: assetUrl('assets/systems/form-to-flow-scanner.webp'),
     alt: 'Form-To-Flow venue check-in scanner supporting live camera and pass verification',
     caption:
       'Door check-in workspace supporting html5-qrcode camera scans and uploaded pass image checks with UTC date-stamped checkInHistory.',

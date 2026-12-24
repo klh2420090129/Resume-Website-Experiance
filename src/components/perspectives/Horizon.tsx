@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Observer } from './Observer';
 import { useRouteTransition } from '../../motion/routeTransitionContext';
+import { assetUrl } from '../../utils/assetUrl';
 import styles from '../../pages/PerspectivesPage.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -118,7 +119,7 @@ export const Horizon: React.FC<HorizonProps> = ({ chapterIndex }) => {
         </div>
 
         <Observer
-          src="/assets/perspectives/observer-horizon.webp"
+          src={assetUrl('assets/perspectives/observer-horizon.webp')}
           alt="Rear-facing silhouette of The Observer contemplating the horizon"
           width={1200}
           height={900}

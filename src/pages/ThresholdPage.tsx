@@ -6,6 +6,7 @@ import { ThresholdIdentity } from '../components/threshold/ThresholdIdentity';
 import { DestinationPortals } from '../components/threshold/DestinationPortals';
 import { GuidedJourney } from '../components/threshold/GuidedJourney';
 import { useRouteTransition } from '../motion/routeTransitionContext';
+import { assetUrl } from '../utils/assetUrl';
 import styles from './ThresholdPage.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -160,7 +161,7 @@ export const ThresholdPage: React.FC = () => {
           <div className={styles.envBackdrop} aria-hidden="true">
             <div className={styles.envParallax} data-beat="env-parallax">
               <img
-                src="/assets/threshold/threshold-env-bg.webp"
+                src={assetUrl('assets/threshold/threshold-env-bg.webp')}
                 alt=""
                 width={1920}
                 height={1080}

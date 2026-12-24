@@ -2,6 +2,7 @@ import React, { useCallback, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { assetUrl } from '../../utils/assetUrl';
 import styles from './AssemblingHallScroll.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -341,7 +342,7 @@ export const AssemblingHallScroll: React.FC = () => {
               <div className={styles.actTwoGrid}>
                 <figure className={styles.evidencePlane} data-ah="plane-left">
                   <img
-                    src="/assets/systems/form-to-flow-import.webp"
+                    src={assetUrl('assets/systems/form-to-flow-import.webp')}
                     alt="Form-To-Flow CSV and XLSX attendee ingestion view"
                     width={1440}
                     height={900}
@@ -359,7 +360,7 @@ export const AssemblingHallScroll: React.FC = () => {
                   data-ah="plane-hero"
                 >
                   <img
-                    src="/assets/systems/form-to-flow-hero.webp"
+                    src={assetUrl('assets/systems/form-to-flow-hero.webp')}
                     alt="Form-To-Flow flagship landing and TechFest 2026 pass preview"
                     width={1440}
                     height={900}
@@ -374,7 +375,7 @@ export const AssemblingHallScroll: React.FC = () => {
 
                 <figure className={styles.evidencePlane} data-ah="plane-right">
                   <img
-                    src="/assets/systems/form-to-flow-scanner.webp"
+                    src={assetUrl('assets/systems/form-to-flow-scanner.webp')}
                     alt="Form-To-Flow QR check-in scanner and UTC deduplication view"
                     width={1440}
                     height={900}
@@ -626,7 +627,7 @@ export const AssemblingHallScroll: React.FC = () => {
                 >
                   <div className={styles.siblingMedia}>
                     <img
-                      src="/assets/systems/codeflow-cfg.webp"
+                      src={assetUrl('assets/systems/codeflow-cfg.webp')}
                       alt="CodeFlow control-flow graph compiler visualization"
                       width={1440}
                       height={900}
@@ -657,7 +658,7 @@ export const AssemblingHallScroll: React.FC = () => {
                 >
                   <div className={styles.siblingMedia}>
                     <img
-                      src="/assets/systems/trustseal-authentic.webp"
+                      src={assetUrl('assets/systems/trustseal-authentic.webp')}
                       alt="TrustSeal authentic X.509 and RSA-PSS verification verdict"
                       width={1440}
                       height={900}

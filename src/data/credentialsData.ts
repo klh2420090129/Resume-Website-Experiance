@@ -1,3 +1,4 @@
+import { assetUrl } from '../utils/assetUrl';
 export type CredentialCategory =
   | 'Professional Certification'
   | 'Certificate of Competency'
@@ -83,14 +84,14 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
     description:
       'Foundational Amazon Web Services certification validating overall understanding of AWS Cloud concepts, core compute/storage/networking services, security and compliance fundamentals, and cloud billing and economics.',
     format: 'pdf',
-    originalFileUrl: '/assets/certificates/aws-certified-cloud-practitioner.pdf',
+    originalFileUrl: assetUrl('assets/certificates/aws-certified-cloud-practitioner.pdf'),
     originalFileName: 'aws-certified-cloud-practitioner.pdf',
     originalSizeBytes: 30984,
     pageCount: 1,
     pages: [
       {
         pageNumber: 1,
-        src: '/assets/certificates/pages/aws-certified-cloud-practitioner-p1.webp',
+        src: assetUrl('assets/certificates/pages/aws-certified-cloud-practitioner-p1.webp'),
         alt: 'AWS Certified Cloud Practitioner certificate awarded to Ruchit Dwara on September 26, 2026, expiring September 26, 2029',
         width: 1801,
         height: 1391,
@@ -123,14 +124,14 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
     disclosureNote:
       'Source PDF is a printed snapshot of the Microsoft Learn credentials record (captured February 14, 2026). The exact printed title is "Microsoft Certified: Azure AI Fundamentals"; the associated exam code (AI-900) is not printed inside the PDF.',
     format: 'pdf',
-    originalFileUrl: '/assets/certificates/microsoft-azure-ai-fundamentals.pdf',
+    originalFileUrl: assetUrl('assets/certificates/microsoft-azure-ai-fundamentals.pdf'),
     originalFileName: 'microsoft-azure-ai-fundamentals.pdf',
     originalSizeBytes: 595612,
     pageCount: 1,
     pages: [
       {
         pageNumber: 1,
-        src: '/assets/certificates/pages/microsoft-azure-ai-fundamentals-p1.webp',
+        src: assetUrl('assets/certificates/pages/microsoft-azure-ai-fundamentals-p1.webp'),
         alt: 'Microsoft Certified: Azure AI Fundamentals certificate earned by Ruchit Dwara on February 13, 2026',
         width: 1800,
         height: 1273,
@@ -162,14 +163,14 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
     disclosureNote:
       '2-page source PDF printed from My Learning | NVIDIA. Page 1 presents the Certificate of Competency signed by Will Ramey (Senior Director, Developer Programs); Page 2 carries the Certification ID line.',
     format: 'pdf',
-    originalFileUrl: '/assets/certificates/nvidia-accelerated-data-science.pdf',
+    originalFileUrl: assetUrl('assets/certificates/nvidia-accelerated-data-science.pdf'),
     originalFileName: 'nvidia-accelerated-data-science.pdf',
     originalSizeBytes: 218963,
     pageCount: 2,
     pages: [
       {
         pageNumber: 1,
-        src: '/assets/certificates/pages/nvidia-accelerated-data-science-p1.webp',
+        src: assetUrl('assets/certificates/pages/nvidia-accelerated-data-science-p1.webp'),
         alt: 'NVIDIA Certificate of Competency for Fundamentals of Accelerated Data Science, page 1 of 2, awarded to Ruchit Dwara on February 19, 2026',
         width: 1800,
         height: 1273,
@@ -177,7 +178,7 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
       },
       {
         pageNumber: 2,
-        src: '/assets/certificates/pages/nvidia-accelerated-data-science-p2.webp',
+        src: assetUrl('assets/certificates/pages/nvidia-accelerated-data-science-p2.webp'),
         alt: 'NVIDIA Certificate of Competency for Fundamentals of Accelerated Data Science, page 2 of 2, listing Certification ID xH9KOZUFReykJ-pZU9XFfQ',
         width: 1800,
         height: 1273,
@@ -217,14 +218,14 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
     disclosureNote:
       'Online non-credit specialization certificate, distinct from a proctored industry certification exam. Certificate fine print states it does not confer university credit or a degree and does not verify learner identity.',
     format: 'pdf',
-    originalFileUrl: '/assets/certificates/google-ai-essentials.pdf',
+    originalFileUrl: assetUrl('assets/certificates/google-ai-essentials.pdf'),
     originalFileName: 'google-ai-essentials.pdf',
     originalSizeBytes: 330841,
     pageCount: 1,
     pages: [
       {
         pageNumber: 1,
-        src: '/assets/certificates/pages/google-ai-essentials-p1.webp',
+        src: assetUrl('assets/certificates/pages/google-ai-essentials-p1.webp'),
         alt: 'Google AI Essentials Coursera specialization certificate awarded to Ruchit Dwara on August 12, 2025',
         width: 1801,
         height: 1391,
@@ -257,14 +258,14 @@ export const VERIFIED_CREDENTIALS: VerifiedCredential[] = [
     disclosureNote:
       'Course-completion certificate (distinct from a proctored vendor certification exam). Coursera states it confirmed the identity of this individual and their participation in the course.',
     format: 'pdf',
-    originalFileUrl: '/assets/certificates/ibm-git-and-github.pdf',
+    originalFileUrl: assetUrl('assets/certificates/ibm-git-and-github.pdf'),
     originalFileName: 'ibm-git-and-github.pdf',
     originalSizeBytes: 353747,
     pageCount: 1,
     pages: [
       {
         pageNumber: 1,
-        src: '/assets/certificates/pages/ibm-git-and-github-p1.webp',
+        src: assetUrl('assets/certificates/pages/ibm-git-and-github-p1.webp'),
         alt: 'IBM Getting Started with Git and GitHub Coursera course certificate awarded to Ruchit Dwara on August 19, 2025',
         width: 1801,
         height: 1391,

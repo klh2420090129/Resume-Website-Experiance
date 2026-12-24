@@ -295,7 +295,7 @@
   background-color: #0c0b0a;
   background-image:
     radial-gradient(ellipse 70% 62% at 50% 42%, rgba(232, 220, 198, 0.09) 0%, rgba(12, 11, 10, 0.72) 68%, rgba(6, 7, 10, 0.92) 100%),
-    url('/assets/environments/resume-archival-desk.webp');
+    var(--asset-resume-desk);
   background-size: 100% 100%, cover;
   background-position: 0 0, center center;
 }

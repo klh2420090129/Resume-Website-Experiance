@@ -1,5 +1,7 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export const STONE_GATE_IMAGE = {
-  src: '/assets/threshold/threshold-env-bg.webp',
+  src: assetUrl('assets/threshold/threshold-env-bg.webp'),
   naturalWidth: 1920,
   naturalHeight: 1080,
   /**

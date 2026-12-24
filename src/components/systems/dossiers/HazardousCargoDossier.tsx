@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { DepthLevel, FeaturedProject } from '../../../data/systemsData';
 import styles from '../../../pages/CaseStudyPage.module.css';
 import { SystemsSchematic } from '../SystemsSchematics';
+import { assetUrl } from '../../../utils/assetUrl';
 import {
   BoundaryNotice,
   DepthProse,
@@ -28,7 +29,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'hc-3d',
     plateCode: 'PLATE 01',
     title: 'WebGL Three.js 40ft Container Viewport',
-    src: '/assets/systems/hazardous-cargo-3d.webp',
+    src: assetUrl('assets/systems/hazardous-cargo-3d.webp'),
     alt: 'Hazardous Cargo Freight Planning Platform Three.js 40ft container viewport rendering positioned Class 3 and Class 1 cargo blocks',
     caption:
       'Interactive Three.js 40ft container viewport under synthetic planner@soa8.org RBAC session (with 2D SVG fallback for constrained GPUs).',
@@ -39,7 +40,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'hc-opt',
     plateCode: 'PLATE 02',
     title: 'Asynchronous Kafka & CP-SAT Solver Re-Validation',
-    src: '/assets/systems/hazardous-cargo-opt.webp',
+    src: assetUrl('assets/systems/hazardous-cargo-opt.webp'),
     alt: 'Hazardous Cargo optimization workflow showing asynchronous solver plan generation and re-validation',
     caption:
       'Optimization dispatch queuing soa.s06.t08.optimization.commands to Python OR-Tools CP-SAT 9.10 before submitting candidate coordinates to Java verification.',
@@ -50,7 +51,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'hc-pass',
     plateCode: 'PLATE 03',
     title: 'Independent Zero-Trust Validation Pass',
-    src: '/assets/systems/hazardous-cargo-pass.webp',
+    src: assetUrl('assets/systems/hazardous-cargo-pass.webp'),
     alt: 'Hazardous Cargo independent Java validation panel passing geometric, floor-support, and IMDG distance checks',
     caption:
       'Canonical Java validation pass approving candidate geometry after checking AABB collisions, >=50% planar support, and locked snap-2026-q4-v1 distance matrices.',
@@ -61,7 +62,7 @@ const EXHIBITS: DossierExhibitItem[] = [
     id: 'hc-segregation',
     plateCode: 'PLATE 04',
     title: 'Critical CMV-HAZ-1-3 Segregation Rejection',
-    src: '/assets/systems/hazardous-cargo-segregation.webp',
+    src: assetUrl('assets/systems/hazardous-cargo-segregation.webp'),
     alt: 'Hazardous Cargo independent validation engine rejecting Class 3 vs Class 1 separation violation under CMV-HAZ-1-3',
     caption:
       'Independent Java validator rejecting a candidate packing proposal where Class 3 vs Class 1 separation measured 1158 mm against the 3000 mm CMV-HAZ-1-3 minimum.',

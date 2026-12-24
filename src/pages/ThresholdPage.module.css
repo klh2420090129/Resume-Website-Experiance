@@ -335,7 +335,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/assets/environments/systems-observatory-hero.webp');
+  background-image: var(--asset-systems-hero);
   background-size: cover;
   background-position: 64% center;
   opacity: 0.34;
@@ -356,7 +356,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/assets/perspectives/exhibition-horizon-01.webp');
+  background-image: var(--asset-perspectives-horizon);
   background-size: cover;
   background-position: 65% center;
   opacity: 0.26;
