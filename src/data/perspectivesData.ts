@@ -163,9 +163,9 @@ export const FIELD_NOTES_ATLAS: FieldNotesAtlas = {
     { index: '04', title: 'Control' },
     { index: '05', title: 'God of War' },
     { index: '06', title: 'Dark Souls' },
-    { index: '07', title: 'Grand Theft Auto V' },
+    { index: '07', title: 'Grand Theft Auto V & VI' },
     { index: '08', title: 'Honkai: Star Rail' },
-    { index: '09', title: 'Arena Breakout Infinite' },
+    { index: '09', title: 'Valorant' },
   ],
   stories: [
     { label: 'Literature & Reading', note: 'Written works, prose form, and close reading.' },

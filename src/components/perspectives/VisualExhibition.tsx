@@ -1,11 +1,8 @@
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useCallback, useRef, useState } from 'react';
 import { EXHIBITION_PIECES } from '../../data/perspectivesData';
+import { useSafeScrollReveal } from '../../motion/useScrollChoreography';
 import { ExhibitionLightbox } from './ExhibitionLightbox';
 import styles from '../../pages/PerspectivesPage.module.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface VisualExhibitionProps {
   chapterIndex: string;
@@ -19,40 +16,15 @@ export const VisualExhibition: React.FC<VisualExhibitionProps> = ({ chapterIndex
     setLightboxIndex(null);
   }, []);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        const plates = section.querySelectorAll('[data-exhibition-plate]');
-        plates.forEach((plate, idx) => {
-          gsap.fromTo(
-            plate,
-            { opacity: 0, y: 20 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.78,
-              delay: idx * 0.06,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: plate,
-                start: 'top 86%',
-                once: true,
-              },
-            },
-          );
-        });
-      }, sectionRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
+  useSafeScrollReveal(sectionRef, {
+    selector: '[data-exhibition-plate]',
+    y: 22,
+    duration: 0.86,
+    ease: 'power2.out',
+    start: 'top 88%',
+    clipFrom: 'inset(7% 0% 0% 0%)',
+    clipTo: 'inset(0% 0% 0% 0%)',
+  });
 
   return (
     <section

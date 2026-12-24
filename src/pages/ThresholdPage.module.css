@@ -1,6 +1,10 @@
 .page {
   min-height: 100svh;
   background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 90% 42% at 62% 58%, rgba(36, 46, 62, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 34% at 22% 88%, rgba(198, 40, 54, 0.045) 0%, transparent 64%),
+    linear-gradient(180deg, #090a0d 0%, #07080b 52%, #0a0b0f 100%);
   color: var(--text-primary);
   font-family: var(--font-sans);
   display: flex;
@@ -46,18 +50,35 @@
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(
+      ellipse 56% 52% at 74% 40%,
+      rgba(176, 198, 222, 0.09) 0%,
+      rgba(48, 56, 72, 0.05) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 38% 34% at 72% 48%,
+      rgba(198, 86, 78, 0.08) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 78% 72% at 20% 48%,
+      rgba(10, 12, 18, 0.66) 0%,
+      rgba(9, 11, 16, 0.22) 54%,
+      transparent 100%
+    ),
     linear-gradient(
       90deg,
-      rgba(9, 10, 13, 0.92) 0%,
-      rgba(9, 10, 13, 0.78) 36%,
-      rgba(9, 10, 13, 0.30) 68%,
+      rgba(9, 11, 16, 0.88) 0%,
+      rgba(9, 11, 16, 0.70) 34%,
+      rgba(9, 10, 13, 0.22) 68%,
       rgba(9, 10, 13, 0.14) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(9, 10, 13, 0.48) 0%,
-      rgba(9, 10, 13, 0) 22%,
-      rgba(9, 10, 13, 0) 70%,
+      rgba(9, 10, 13, 0.46) 0%,
+      rgba(9, 10, 13, 0) 24%,
+      rgba(9, 10, 13, 0) 68%,
       var(--bg-obsidian) 100%
     );
 }
@@ -314,17 +335,20 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(0, 184, 230, 0.16) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, transparent 78%);
-  -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, transparent 78%);
-  opacity: 0.72;
-  transition: opacity var(--duration-base) ease;
+  background-image: url('/assets/environments/systems-observatory-hero.webp');
+  background-size: cover;
+  background-position: 64% center;
+  opacity: 0.34;
+  mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.92) 100%);
+  -webkit-mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.92) 100%);
+  transition: opacity var(--duration-base) var(--ease-out-expo),
+    transform 600ms var(--ease-out-expo);
 }
 
 .portalSystems:hover .portalGridTexture,
 .portalSystems:focus-visible .portalGridTexture {
-  opacity: 1;
+  opacity: 0.5;
+  transform: scale(1.02);
 }
 
 .portalImageTexture {
@@ -335,16 +359,16 @@
   background-image: url('/assets/perspectives/exhibition-horizon-01.webp');
   background-size: cover;
   background-position: 65% center;
-  opacity: 0.16;
-  mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
-  -webkit-mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
+  opacity: 0.26;
+  mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.92) 100%);
+  -webkit-mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.92) 100%);
   transition: opacity var(--duration-base) var(--ease-out-expo),
     transform 600ms var(--ease-out-expo);
 }
 
 .portalPerspectives:hover .portalImageTexture,
 .portalPerspectives:focus-visible .portalImageTexture {
-  opacity: 0.26;
+  opacity: 0.38;
   transform: scale(1.02);
 }
 
@@ -662,6 +686,7 @@
   }
 
   .portalSlab::before,
+  .portalGridTexture,
   .portalImageTexture,
   .portalArrow {
     transition: none;

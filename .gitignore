@@ -60,3 +60,12 @@ Desktop.ini
 
 # Private Source Material (never track or publish)
 /private/
+/Certificates/
+
+# Local Milestone Evidence & Verification Artifacts (screenshots, recordings, logs)
+docs/design/*-evidence/
+docs/design/*-verification/
+docs/design/d6-1-prototypes/
+
+# Unused Generated Spare Asset
+public/assets/environments/film-grain-tile.webp

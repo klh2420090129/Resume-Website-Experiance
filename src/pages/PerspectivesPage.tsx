@@ -104,11 +104,15 @@ export const PerspectivesPage: React.FC = () => {
     if (!target) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    window.history.replaceState(null, '', `#${id}`);
+    window.history.replaceState(window.history.state, '', `#${id}`);
   };
 
   return (
     <div className={styles.page}>
+      <div className={styles.envBackdrop} aria-hidden="true">
+        <div className={styles.envGalleryWall} />
+        <div className={styles.envGrain} />
+      </div>
       <PersistentNav />
 
       <nav className={styles.sectionNav} aria-label="Perspectives chapters">
@@ -146,10 +150,33 @@ export const PerspectivesPage: React.FC = () => {
       <main className={styles.main}>
         <Horizon chapterIndex={indexById.horizon} />
         <div className={styles.mainInner}>
-          {hasReflections && <Reflections chapterIndex={indexById.reflections} />}
-          <VisualExhibition chapterIndex={indexById.exhibition} />
-          {hasFieldNotes && <FieldNotes chapterIndex={indexById['field-notes']} />}
-          <BeyondFrame chapterIndex={indexById.beyond} />
+          {hasReflections && (
+            <div className={styles.chapterStage}>
+              <div className={styles.muralTrack} aria-hidden="true">
+                <div className={styles.muralReflectionsSticky} />
+              </div>
+              <div className={styles.chapterForeground}>
+                <Reflections chapterIndex={indexById.reflections} />
+              </div>
+            </div>
+          )}
+          <div className={styles.chapterStage}>
+            <div className={styles.muralExhibition} aria-hidden="true" />
+            <div className={styles.chapterForeground}>
+              <VisualExhibition chapterIndex={indexById.exhibition} />
+            </div>
+          </div>
+          <div className={styles.chapterStage}>
+            <div className={styles.muralTrack} aria-hidden="true">
+              <div className={styles.muralStillnessSticky} />
+            </div>
+            <div className={styles.chapterForeground}>
+              <div className={styles.closingChaptersStack}>
+                {hasFieldNotes && <FieldNotes chapterIndex={indexById['field-notes']} />}
+                <BeyondFrame chapterIndex={indexById.beyond} />
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>

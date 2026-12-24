@@ -1,10 +1,7 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef } from 'react';
 import { REFLECTIONS, type ReflectionEntry } from '../../data/perspectivesData';
+import { useSafeScrollReveal } from '../../motion/useScrollChoreography';
 import styles from '../../pages/PerspectivesPage.module.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ReflectionsProps {
   chapterIndex: string;
@@ -27,40 +24,13 @@ const getLayoutClass = (layout: ReflectionEntry['layout']) => {
 export const Reflections: React.FC<ReflectionsProps> = ({ chapterIndex }) => {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useLayoutEffect(() => {
-    if (REFLECTIONS.length === 0) return;
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        const blocks = section.querySelectorAll('[data-reflection]');
-        blocks.forEach((block) => {
-          gsap.fromTo(
-            block,
-            { opacity: 0, y: 16 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.72,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: block,
-                start: 'top 86%',
-                once: true,
-              },
-            },
-          );
-        });
-      }, sectionRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
+  useSafeScrollReveal(sectionRef, {
+    selector: '[data-reflection]',
+    y: 16,
+    duration: 0.72,
+    ease: 'power2.out',
+    start: 'top 86%',
+  });
 
   if (REFLECTIONS.length === 0) return null;
 
@@ -70,7 +40,7 @@ export const Reflections: React.FC<ReflectionsProps> = ({ chapterIndex }) => {
     if (!target) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    window.history.replaceState(null, '', `#${id}`);
+    window.history.replaceState(window.history.state, '', `#${id}`);
   };
 
   return (

@@ -3,6 +3,7 @@
 
   /* Core Surfaces */
   --bg-obsidian: #090a0d;
+  --bg-recessed: #060709;
   --bg-surface: #101217;
   --bg-elevated: #171a21;
   --bg-glass: rgba(16, 18, 23, 0.82);
@@ -17,7 +18,7 @@
   --text-primary: #dce1e8;
   --text-silver: #b4bcc8;
   --text-secondary: #8a93a2;
-  --text-muted: #565e6d;
+  --text-muted: #7d8696;
 
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);

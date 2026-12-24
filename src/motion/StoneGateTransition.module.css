@@ -1,0 +1,275 @@
+.portalRoot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 58px;
+  z-index: 35;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.stoneZoomGroup {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.stoneWallLayer {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-obsidian);
+  will-change: clip-path, opacity;
+}
+
+.stoneParallaxBox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4%;
+  bottom: -4%;
+}
+
+.stoneImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stoneScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 10, 13, 0.92) 0%,
+      rgba(9, 10, 13, 0.78) 36%,
+      rgba(9, 10, 13, 0.30) 68%,
+      rgba(9, 10, 13, 0.14) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 10, 13, 0.48) 0%,
+      rgba(9, 10, 13, 0) 22%,
+      rgba(9, 10, 13, 0) 70%,
+      var(--bg-obsidian) 100%
+    );
+}
+
+/* Inner valley plug masks the real Systems/Threshold opening at frame 0 so handoff never pops. */
+.valleyPlug {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-obsidian);
+  will-change: opacity, clip-path;
+}
+
+/* Blueprint drafting tint shown briefly inside the doorway on reverse return (Systems -> Threshold). */
+.blueprintPlug {
+  position: absolute;
+  inset: 0;
+  background-color: #07090d;
+  background-image:
+    radial-gradient(rgba(0, 184, 230, 0.24) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 184, 230, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 184, 230, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.archGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 34% 40% at var(--door-cx, 72.5%) var(--door-cy, 50%),
+    rgba(0, 184, 230, 0.36) 0%,
+    rgba(0, 184, 230, 0.08) 58%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Surveyor reticle anchored strictly inside the computed doorway rectangle. */
+.reticle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.reticleBorder {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 184, 230, 0.32);
+  box-shadow: inset 0 0 28px rgba(0, 184, 230, 0.16), 0 0 26px rgba(0, 184, 230, 0.2);
+}
+
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: #00b8e6;
+  border-style: solid;
+  border-width: 0;
+}
+
+.cTL { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.cTR { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.cBL { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.cBR { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.reticleTag {
+  position: absolute;
+  top: -1.45rem;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #00b8e6;
+  white-space: nowrap;
+  text-shadow: 0 1px 10px rgba(6, 7, 9, 0.9);
+}
+
+/* Matching departing Threshold identity echo (only visible briefly during forward exit). */
+.identityEcho {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.identityInner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.identityStack {
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.echoMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--text-silver);
+}
+
+.echoName {
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.echoRule {
+  flex: 1;
+  max-width: 96px;
+  min-width: 24px;
+  height: 1px;
+  background-color: var(--border-strong);
+}
+
+.echoTag {
+  color: var(--accent-electric);
+  white-space: nowrap;
+}
+
+.echoHeadline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.6vw, 4.65rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.echoSub {
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.65;
+  color: var(--text-silver);
+  max-width: 48ch;
+  margin: 0;
+}
+
+/* Soft edge veil used for clean reverse entry from Systems -> Threshold */
+.reverseAtmosphere {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--door-cx, 72.5%) var(--door-cy, 50%),
+    transparent 12%,
+    rgba(6, 7, 9, 0.72) 78%,
+    rgba(6, 7, 9, 0.94) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+@media (max-width: 900px) {
+  .stoneScrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(9, 10, 13, 0.52) 0%,
+        rgba(9, 10, 13, 0.25) 38%,
+        rgba(9, 10, 13, 0.78) 68%,
+        rgba(9, 10, 13, 0.94) 100%
+      );
+  }
+}
+
+@media (max-width: 768px) {
+  .identityEcho {
+    align-items: flex-end;
+  }
+
+  .identityInner {
+    padding: 2rem 1.25rem 3.25rem;
+  }
+
+  .heroGap {
+    gap: 1rem;
+  }
+
+  .reticleTag {
+    left: 0.4rem;
+    top: -1.3rem;
+    font-size: 0.56rem;
+  }
+
+  .corner {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portalRoot {
+    display: none !important;
+  }
+}
+
+@media print {
+  .portalRoot {
+    display: none !important;
+  }
+}

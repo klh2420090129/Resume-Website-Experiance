@@ -1,10 +1,7 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef } from 'react';
 import { FIELD_NOTES_ATLAS } from '../../data/perspectivesData';
+import { useSafeScrollReveal } from '../../motion/useScrollChoreography';
 import styles from '../../pages/PerspectivesPage.module.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface FieldNotesProps {
   chapterIndex: string;
@@ -20,59 +17,22 @@ const TERRITORY_LINKS = [
 export const FieldNotes: React.FC<FieldNotesProps> = ({ chapterIndex }) => {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+  useSafeScrollReveal(sectionRef, {
+    selector: '[data-territory-head]',
+    y: 14,
+    duration: 0.68,
+    ease: 'power2.out',
+    start: 'top 88%',
+  });
 
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        const heads = section.querySelectorAll('[data-territory-head]');
-        heads.forEach((head) => {
-          gsap.fromTo(
-            head,
-            { opacity: 0, y: 14 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.68,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: head,
-                start: 'top 86%',
-                once: true,
-              },
-            },
-          );
-        });
-
-        const curiosityRows = section.querySelectorAll('[data-curiosity-row]');
-        if (curiosityRows.length > 0) {
-          gsap.fromTo(
-            curiosityRows,
-            { opacity: 0, x: -10 },
-            {
-              opacity: 1,
-              x: 0,
-              duration: 0.5,
-              stagger: 0.06,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: curiosityRows[0],
-                start: 'top 86%',
-                once: true,
-              },
-            },
-          );
-        }
-      }, sectionRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
+  useSafeScrollReveal(sectionRef, {
+    selector: '[data-curiosity-row]',
+    x: -10,
+    y: 0,
+    duration: 0.5,
+    ease: 'power2.out',
+    start: 'top 90%',
+  });
 
   const handleJump = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
@@ -80,7 +40,7 @@ export const FieldNotes: React.FC<FieldNotesProps> = ({ chapterIndex }) => {
     if (!target) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    window.history.replaceState(null, '', `#${id}`);
+    window.history.replaceState(window.history.state, '', `#${id}`);
   };
 
   return (

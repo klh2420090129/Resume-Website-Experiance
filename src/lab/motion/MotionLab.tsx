@@ -14,6 +14,57 @@ import { TapPillGlide } from './experiments/TapPillGlide';
 import { OriginAwareMenu } from './experiments/OriginAwareMenu';
 import { ButtonToProgress } from './experiments/ButtonToProgress';
 import { VelocityTilt } from './experiments/VelocityTilt';
+import { GateAperturePortal } from './experiments/GateAperturePortal';
+import { DimensionalWorldCross } from './experiments/DimensionalWorldCross';
+import { DraftingToArchivalSheet } from './experiments/DraftingToArchivalSheet';
+import { SystemsScrollChoreography } from './experiments/SystemsScrollChoreography';
+
+const D61_PROTOTYPES: ExperimentMeta[] = [
+  {
+    id: 'd61-gate-aperture',
+    title: 'A — Stone Gate Aperture',
+    category: 'D6.1 Flagship Transition',
+    engine: 'GSAP + Scale + clip-path',
+    description: 'Pushes straight through the actual Stone Gate arch opening (72.5% 51%) into the Systems Hall with surveyor reticle lock and reversible portal pull-back.',
+    intendedUse: 'Threshold (/) ↔ Systems (/systems) primary route transition.',
+    fallback: 'Instant clean world swap under prefers-reduced-motion.',
+    limitations: 'Assumes Threshold background image stays cover-centered; portrait mobile crops shift perceived arch center slightly.',
+    component: GateAperturePortal,
+  },
+  {
+    id: 'd61-world-cross',
+    title: 'B — Dimensional World Cross',
+    category: 'D6.1 Flagship Transition',
+    engine: 'GSAP + 3D Perspective + Horizon Seam',
+    description: 'Tilts and recedes the Systems engineering plane through a blue→crimson twilight wash while parting a vertical horizon aperture around the static Observer.',
+    intendedUse: 'Systems (/systems) ↔ Perspectives (/perspectives) world crossing.',
+    fallback: 'Calm instant environment swap with zero rotation or seams under reduced motion.',
+    limitations: '3D perspective flattening inside nested overflow containers requires keeping perspective on the outer stage wrapper.',
+    component: DimensionalWorldCross,
+  },
+  {
+    id: 'd61-archival-sheet',
+    title: 'C — Drafting to Archival Sheet',
+    category: 'D6.1 Flagship Transition',
+    engine: 'GSAP + 3D Desk Tilt + Plotter Wipe',
+    description: 'Recedes the dark Systems Hall flat onto a desk surface, collapses its electric-blue datum line, and unfolds the light archival A4 Resume sheet flat onto the desk.',
+    intendedUse: 'Systems (/systems) ↔ Resume (/resume) document transition.',
+    fallback: 'Instant swap to the archival paper sheet with zero print-line or 3D tilt.',
+    limitations: 'Production rollout must trigger the reveal on a non-blocking overlay or incoming sheet wrapper without breaking @media print.',
+    component: DraftingToArchivalSheet,
+  },
+  {
+    id: 'd61-systems-scroll',
+    title: 'D — Assembling Hall Scroll',
+    category: 'D6.1 Scroll Sequence',
+    engine: 'Native Scroll + SVG strokeDashoffset',
+    description: 'Four visitor-controlled scroll acts: Blueprint Datum axes, layered Form-To-Flow assembly in perspective, live SVG pipeline trace drawing, and opposing sibling dossier reveal.',
+    intendedUse: 'Optional flagship choreography sequence inside Systems Hall.',
+    fallback: 'Calm stacked static exhibition cards showing all acts immediately under reduced motion.',
+    limitations: 'Uses dedicated inner native-scroll track inside the lab; production rollout should bind directly to document scroll via ScrollTrigger.',
+    component: SystemsScrollChoreography,
+  },
+];
 
 const EXPERIMENTS: ExperimentMeta[] = [
   {
@@ -161,8 +212,10 @@ const EXPERIMENTS: ExperimentMeta[] = [
   },
 ];
 
+const ALL_EXPERIMENTS: ExperimentMeta[] = [...D61_PROTOTYPES, ...EXPERIMENTS];
+
 export const MotionLab: React.FC = () => {
-  const [selectedId, setSelectedId] = useState<string>(EXPERIMENTS[0].id);
+  const [selectedId, setSelectedId] = useState<string>(D61_PROTOTYPES[0].id);
   const [playback, setPlayback] = useState<PlaybackState>('idle');
   const [resetToken, setResetToken] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() =>
@@ -178,7 +231,7 @@ export const MotionLab: React.FC = () => {
     return () => mq.removeEventListener('change', handler);
   }, []);
 
-  const active = EXPERIMENTS.find((e) => e.id === selectedId) ?? EXPERIMENTS[0];
+  const active = ALL_EXPERIMENTS.find((e) => e.id === selectedId) ?? D61_PROTOTYPES[0];
   const ActiveComponent = active.component;
 
   const handleSelect = (id: string) => {
@@ -214,7 +267,29 @@ export const MotionLab: React.FC = () => {
 
       <div className={styles.workspace}>
         <aside className={styles.sidebar} aria-label="Experiment selector">
-          <h2 className={styles.sectionLabel}>Prototypes ({EXPERIMENTS.length})</h2>
+          <h2 className={styles.sectionLabelAccent}>D6.1 Flagship ({D61_PROTOTYPES.length})</h2>
+          <ul className={styles.expList}>
+            {D61_PROTOTYPES.map((exp) => {
+              const isActive = exp.id === active.id;
+              return (
+                <li key={exp.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleSelect(exp.id)}
+                    className={`${styles.expButton} ${styles.expButtonFlagship} ${isActive ? styles.expButtonActive : ''}`}
+                    aria-current={isActive ? 'true' : undefined}
+                  >
+                    <span className={styles.expTitle}>{exp.title}</span>
+                    <span className={styles.expEngine}>{exp.engine}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <h2 className={styles.sectionLabel} style={{ marginTop: '0.85rem' }}>
+            Archive Prototypes ({EXPERIMENTS.length})
+          </h2>
           <ul className={styles.expList}>
             {EXPERIMENTS.map((exp) => {
               const isActive = exp.id === active.id;

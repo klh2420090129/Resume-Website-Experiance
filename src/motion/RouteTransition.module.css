@@ -1,0 +1,88 @@
+.veilRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.wash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.curtainLeft,
+.curtainRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.curtainLeft {
+  left: 0;
+  background-color: #090a0d;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.curtainRight {
+  right: 0;
+  background-color: #090a0d;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sweepBeam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  left: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.topRule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.routeFrame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100svh;
+  width: 100%;
+}
+
+/* Contains transient horizontal overflow during tilted 3D Resume emergence without touching Resume CSS. */
+.routeFrame[data-archival-clip='true'] {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veilRoot {
+    display: none !important;
+  }
+}
+
+@media print {
+  .veilRoot {
+    display: none !important;
+  }
+
+  .routeFrame {
+    display: block !important;
+    min-height: 0 !important;
+  }
+}

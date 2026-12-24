@@ -1,7 +1,11 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Observer } from './Observer';
+import { useRouteTransition } from '../../motion/routeTransitionContext';
 import styles from '../../pages/PerspectivesPage.module.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HorizonProps {
   chapterIndex: string;
@@ -9,6 +13,7 @@ interface HorizonProps {
 
 export const Horizon: React.FC<HorizonProps> = ({ chapterIndex }) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const { suppressArrival } = useRouteTransition();
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -18,46 +23,70 @@ export const Horizon: React.FC<HorizonProps> = ({ chapterIndex }) => {
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
+        const grid = section.querySelector('[data-horizon="grid"]');
         const observer = section.querySelector('[data-horizon="observer"]');
         const eyebrow = section.querySelector('[data-horizon="eyebrow"]');
         const title = section.querySelector('[data-horizon="title"]');
         const lead = section.querySelector('[data-horizon="lead"]');
 
-        const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+        if (!suppressArrival) {
+          const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
-        if (observer) {
-          tl.fromTo(
-            observer,
-            { opacity: 0.15 },
-            { opacity: 1, duration: 1.25 },
-            0,
-          );
+          if (observer) {
+            tl.fromTo(
+              observer,
+              { opacity: 0.15 },
+              { opacity: 1, duration: 1.25 },
+              0,
+            );
+          }
+
+          if (eyebrow) {
+            tl.fromTo(
+              eyebrow,
+              { opacity: 0, y: 8 },
+              { opacity: 1, y: 0, duration: 0.65 },
+              0.15,
+            );
+          }
+
+          if (title) {
+            tl.fromTo(
+              title,
+              { opacity: 0, y: 16 },
+              { opacity: 1, y: 0, duration: 0.9 },
+              0.28,
+            );
+          }
+
+          if (lead) {
+            tl.fromTo(
+              lead,
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, duration: 0.75 },
+              0.48,
+            );
+          }
+        } else if (observer) {
+          // Keep the Observer upright, static, and fully settled at opacity 1 during World Cross arrival.
+          gsap.set(observer, { clearProps: 'opacity,transform' });
         }
 
-        if (eyebrow) {
-          tl.fromTo(
-            eyebrow,
-            { opacity: 0, y: 8 },
-            { opacity: 1, y: 0, duration: 0.65 },
-            0.15,
-          );
-        }
-
-        if (title) {
-          tl.fromTo(
-            title,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.9 },
-            0.28,
-          );
-        }
-
-        if (lead) {
-          tl.fromTo(
-            lead,
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.75 },
-            0.48,
+        // Gentle whole-scene atmospheric release on scroll (Observer stays completely static).
+        if (grid) {
+          gsap.fromTo(
+            grid,
+            { yPercent: 0 },
+            {
+              yPercent: -2.2,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            },
           );
         }
       }, sectionRef);
@@ -66,7 +95,7 @@ export const Horizon: React.FC<HorizonProps> = ({ chapterIndex }) => {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [suppressArrival]);
 
   return (
     <section
@@ -75,8 +104,8 @@ export const Horizon: React.FC<HorizonProps> = ({ chapterIndex }) => {
       className={styles.horizonBand}
       aria-labelledby="horizon-heading"
     >
-      <div className={styles.horizonGrid}>
-        <div className={styles.horizonCopy}>
+      <div className={styles.horizonGrid} data-horizon="grid">
+        <div className={styles.horizonCopy} data-wc-unit="horizon-copy">
           <span className={styles.eyebrow} data-horizon="eyebrow">
             {chapterIndex} // THE HORIZON
           </span>

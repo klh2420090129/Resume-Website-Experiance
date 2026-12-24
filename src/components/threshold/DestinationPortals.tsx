@@ -1,16 +1,38 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useSafeScrollReveal } from '../../motion/useScrollChoreography';
 import styles from '../../pages/ThresholdPage.module.css';
 
 export const DestinationPortals: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useSafeScrollReveal(sectionRef, {
+    selector: '[data-portal-reveal]',
+    y: 22,
+    duration: 0.68,
+    ease: 'power3.out',
+    start: 'top 90%',
+    clipFrom: 'inset(6% 0% 0% 0%)',
+    clipTo: 'inset(0% 0% 0% 0%)',
+  });
+
   return (
-    <section id="destinations" className={styles.portalsSection} aria-label="Portfolio environments">
-      <div className={styles.portalsHeader}>
+    <section
+      ref={sectionRef}
+      id="destinations"
+      className={styles.portalsSection}
+      aria-label="Portfolio environments"
+    >
+      <div className={styles.portalsHeader} data-portal-reveal>
         <span className={styles.sectionIndex}>DESTINATIONS // 01 — 02</span>
       </div>
 
       <div className={styles.portalsSlabs}>
-        <Link to="/systems" className={`${styles.portalSlab} ${styles.portalSystems}`}>
+        <Link
+          to="/systems"
+          data-portal-reveal
+          className={`${styles.portalSlab} ${styles.portalSystems}`}
+        >
           <div className={styles.portalGridTexture} aria-hidden="true" />
           <div className={styles.portalContent}>
             <div className={styles.portalMeta}>
@@ -29,7 +51,11 @@ export const DestinationPortals: React.FC = () => {
           </div>
         </Link>
 
-        <Link to="/perspectives" className={`${styles.portalSlab} ${styles.portalPerspectives}`}>
+        <Link
+          to="/perspectives"
+          data-portal-reveal
+          className={`${styles.portalSlab} ${styles.portalPerspectives}`}
+        >
           <div className={styles.portalImageTexture} aria-hidden="true" />
           <div className={styles.portalContent}>
             <div className={styles.portalMeta}>

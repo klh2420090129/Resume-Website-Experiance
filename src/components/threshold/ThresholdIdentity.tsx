@@ -1,4 +1,5 @@
 import React from 'react';
+import { MagneticControl } from '../../motion/MagneticControl';
 import styles from '../../pages/ThresholdPage.module.css';
 
 interface ThresholdIdentityProps {
@@ -11,7 +12,7 @@ export const ThresholdIdentity: React.FC<ThresholdIdentityProps> = ({
   onExploreFreely,
 }) => {
   return (
-    <section className={styles.hero} aria-labelledby="threshold-headline">
+    <section className={styles.hero} data-sg-unit="threshold-hero" aria-labelledby="threshold-headline">
       <div className={styles.identityLine}>
         <span className={styles.identityName} data-beat="identity-meta">
           RUCHIT DWARA
@@ -40,12 +41,16 @@ export const ThresholdIdentity: React.FC<ThresholdIdentityProps> = ({
       </p>
 
       <div className={styles.entryActions} data-beat="actions">
-        <button type="button" className={styles.btnPrimary} onClick={onStartGuided}>
-          Guided Journey
-        </button>
-        <button type="button" className={styles.btnSecondary} onClick={onExploreFreely}>
-          Explore Freely
-        </button>
+        <MagneticControl strength={6}>
+          <button type="button" className={styles.btnPrimary} onClick={onStartGuided}>
+            Guided Journey
+          </button>
+        </MagneticControl>
+        <MagneticControl strength={5}>
+          <button type="button" className={styles.btnSecondary} onClick={onExploreFreely}>
+            Explore Freely
+          </button>
+        </MagneticControl>
       </div>
     </section>
   );

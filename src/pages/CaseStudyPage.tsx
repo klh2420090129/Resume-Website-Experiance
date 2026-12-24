@@ -1,112 +1,260 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PersistentNav } from '../components/navigation/PersistentNav';
-import { FEATURED_PROJECTS, type DepthLevel } from '../data/systemsData';
-import styles from './SystemsPage.module.css';
+import { CodeFlowDossier } from '../components/systems/dossiers/CodeFlowDossier';
+import { FormToFlowDossier } from '../components/systems/dossiers/FormToFlowDossier';
+import { HazardousCargoDossier } from '../components/systems/dossiers/HazardousCargoDossier';
+import { LdwLkaDossier } from '../components/systems/dossiers/LdwLkaDossier';
+import {
+  BoundaryNotice,
+  DepthProse,
+  DossierReadingShell,
+  type ContinuityNeighbor,
+  type DossierChapterDef,
+} from '../components/systems/dossiers/ReadingRoomPrimitives';
+import { ThreeAddrGenDossier } from '../components/systems/dossiers/ThreeAddrGenDossier';
+import { TrustSealDossier } from '../components/systems/dossiers/TrustSealDossier';
+import {
+  findCaseStudyBySlug,
+  getAvailableDepths,
+  type CompilerProject,
+  type DepthLevel,
+  type FeaturedProject,
+  type SystemsCaseStudy,
+} from '../data/systemsData';
+import styles from './CaseStudyPage.module.css';
 
-const SECTION_LABELS: Array<{ key: keyof (typeof FEATURED_PROJECTS)[number]['sections']; title: string }> = [
-  { key: 'overview', title: '1. Overview' },
-  { key: 'contribution', title: '2. My Contribution' },
-  { key: 'architecture', title: '3. System Architecture' },
-  { key: 'decisions', title: '4. Engineering Decisions' },
-  { key: 'validation', title: '5. Validation and Limitations' },
-  { key: 'reflections', title: '6. Reflections' },
+const PRIMARY_DOSSIER_ORDER = [
+  'form-to-flow',
+  'hazardous-cargo-freight',
+  'trustseal',
+  'ldw-lka-simulator',
+  'codeflow',
+  'threeaddrgen',
+] as const;
+
+const HELD_CHAPTERS: DossierChapterDef[] = [
+  { id: 'overview', code: '01', label: 'Overview' },
+  { id: 'contribution', code: '02', label: 'Contribution' },
+  { id: 'architecture', code: '03', label: 'Architecture' },
+  { id: 'decisions', code: '04', label: 'Decisions' },
+  { id: 'validation', code: '05', label: 'Validation' },
+  { id: 'boundaries', code: '06', label: 'Archive Scope' },
 ];
+
+const resolveNeighbor = (targetSlug: string | undefined): ContinuityNeighbor | undefined => {
+  if (!targetSlug) return undefined;
+  const item = findCaseStudyBySlug(targetSlug);
+  return item ? { slug: item.slug, index: item.index, title: item.title } : undefined;
+};
+
+const HeldArchiveFallbackDossier: React.FC<{
+  project: SystemsCaseStudy;
+  availableDepths: DepthLevel[];
+  activeDepth: DepthLevel;
+  onChangeDepth: (depth: DepthLevel) => void;
+}> = ({ project, availableDepths, activeDepth, onChangeDepth }) => (
+  <DossierReadingShell
+    project={project}
+    classification="HELD ARCHIVE RECORD"
+    problemStatement={project.tagline}
+    developmentContext={project.roleSummary}
+    chapters={HELD_CHAPTERS}
+    availableDepths={availableDepths}
+    activeDepth={activeDepth}
+    onChangeDepth={onChangeDepth}
+  >
+    <section id="overview" className={styles.chapter}>
+      <header className={styles.chapterHeader}>
+        <span className={styles.chapterEyebrow}>SECTION 01 // OVERVIEW</span>
+        <h2 className={styles.chapterTitle}>Project Premise</h2>
+      </header>
+      <DepthProse entry={project.sections.overview} activeDepth={activeDepth} />
+    </section>
+
+    <section id="contribution" className={styles.chapter}>
+      <header className={styles.chapterHeader}>
+        <span className={styles.chapterEyebrow}>SECTION 02 // CONTRIBUTION</span>
+        <h2 className={styles.chapterTitle}>Engineering Scope</h2>
+      </header>
+      <DepthProse entry={project.sections.contribution} activeDepth={activeDepth} />
+    </section>
+
+    <section id="architecture" className={styles.chapter}>
+      <header className={styles.chapterHeader}>
+        <span className={styles.chapterEyebrow}>SECTION 03 // ARCHITECTURE</span>
+        <h2 className={styles.chapterTitle}>Component Structure</h2>
+      </header>
+      <DepthProse entry={project.sections.architecture} activeDepth={activeDepth} />
+    </section>
+
+    <section id="decisions" className={styles.chapter}>
+      <header className={styles.chapterHeader}>
+        <span className={styles.chapterEyebrow}>SECTION 04 // DECISIONS</span>
+        <h2 className={styles.chapterTitle}>Trade-Offs &amp; Design Choices</h2>
+      </header>
+      <DepthProse entry={project.sections.decisions} activeDepth={activeDepth} />
+    </section>
+
+    <section id="validation" className={styles.chapter}>
+      <header className={styles.chapterHeader}>
+        <span className={styles.chapterEyebrow}>SECTION 05 // VALIDATION</span>
+        <h2 className={styles.chapterTitle}>Test State &amp; Reflections</h2>
+      </header>
+      <DepthProse entry={project.sections.validation} activeDepth={activeDepth} />
+      <DepthProse
+        entry={project.sections.reflections}
+        activeDepth={activeDepth}
+        showDepthIndicator={false}
+      />
+    </section>
+
+    <section id="boundaries" className={styles.chapter}>
+      <header className={styles.chapterHeader}>
+        <span className={styles.chapterEyebrow}>SECTION 06 // ARCHIVE STATUS</span>
+        <h2 className={styles.chapterTitle}>Held Archive Disclosures</h2>
+      </header>
+      <BoundaryNotice title="HELD ARCHIVE BOUNDARIES" items={project.limitations} />
+    </section>
+  </DossierReadingShell>
+);
 
 export const CaseStudyPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const [depth, setDepth] = useState<DepthLevel>('understand');
-  const project = FEATURED_PROJECTS.find((p) => p.slug === slug);
+  const project = findCaseStudyBySlug(slug);
+
+  const [depthState, setDepthState] = useState<{ slug: string; depth: DepthLevel }>({
+    slug: '',
+    depth: 'understand',
+  });
 
   if (!project) {
     return (
       <div className={styles.page}>
         <PersistentNav />
-        <main className={styles.main}>
-          <h1 className={styles.headline}>Case Study Not Found</h1>
-          <Link to="/systems" className={styles.caseLink}>
-            ← Return to Systems
-          </Link>
+        <main className={styles.mainShell}>
+          <div className={styles.dossierBody}>
+            <header className={styles.openingHeader}>
+              <span className={styles.chapterEyebrow}>ROUTE // NOT FOUND</span>
+              <h1 className={styles.headline}>Case Study Not Found</h1>
+              <p className={styles.openingLead}>
+                No verified Systems engineering dossier matches that route identifier.
+              </p>
+              <div>
+                <Link to="/systems" className={styles.backLink}>
+                  ← Return to Systems Architectural Hall
+                </Link>
+              </div>
+            </header>
+          </div>
         </main>
       </div>
     );
   }
 
+  const availableDepths = getAvailableDepths(project.sections);
+  const requestedDepth = depthState.slug === project.slug ? depthState.depth : 'understand';
+  const activeDepth: DepthLevel = availableDepths.includes(requestedDepth)
+    ? requestedDepth
+    : 'understand';
+
+  const handleChangeDepth = (depth: DepthLevel) => {
+    setDepthState({ slug: project.slug, depth });
+  };
+
+  const orderIdx = PRIMARY_DOSSIER_ORDER.indexOf(
+    project.slug as (typeof PRIMARY_DOSSIER_ORDER)[number],
+  );
+  const prevDossier = orderIdx > 0 ? resolveNeighbor(PRIMARY_DOSSIER_ORDER[orderIdx - 1]) : undefined;
+  const nextDossier =
+    orderIdx !== -1 && orderIdx < PRIMARY_DOSSIER_ORDER.length - 1
+      ? resolveNeighbor(PRIMARY_DOSSIER_ORDER[orderIdx + 1])
+      : undefined;
+
+  const renderDossier = () => {
+    switch (project.slug) {
+      case 'form-to-flow':
+        return (
+          <FormToFlowDossier
+            project={project as FeaturedProject}
+            availableDepths={availableDepths}
+            activeDepth={activeDepth}
+            onChangeDepth={handleChangeDepth}
+            prevDossier={prevDossier}
+            nextDossier={nextDossier}
+          />
+        );
+      case 'hazardous-cargo-freight':
+        return (
+          <HazardousCargoDossier
+            project={project as FeaturedProject}
+            availableDepths={availableDepths}
+            activeDepth={activeDepth}
+            onChangeDepth={handleChangeDepth}
+            prevDossier={prevDossier}
+            nextDossier={nextDossier}
+          />
+        );
+      case 'trustseal':
+        return (
+          <TrustSealDossier
+            project={project as FeaturedProject}
+            availableDepths={availableDepths}
+            activeDepth={activeDepth}
+            onChangeDepth={handleChangeDepth}
+            prevDossier={prevDossier}
+            nextDossier={nextDossier}
+          />
+        );
+      case 'ldw-lka-simulator':
+        return (
+          <LdwLkaDossier
+            project={project as FeaturedProject}
+            availableDepths={availableDepths}
+            activeDepth={activeDepth}
+            onChangeDepth={handleChangeDepth}
+            prevDossier={prevDossier}
+            nextDossier={nextDossier}
+          />
+        );
+      case 'codeflow':
+        return (
+          <CodeFlowDossier
+            project={project as CompilerProject}
+            availableDepths={availableDepths}
+            activeDepth={activeDepth}
+            onChangeDepth={handleChangeDepth}
+            prevDossier={prevDossier}
+            nextDossier={nextDossier}
+          />
+        );
+      case 'threeaddrgen':
+        return (
+          <ThreeAddrGenDossier
+            project={project as CompilerProject}
+            availableDepths={availableDepths}
+            activeDepth={activeDepth}
+            onChangeDepth={handleChangeDepth}
+            prevDossier={prevDossier}
+            nextDossier={nextDossier}
+          />
+        );
+      default:
+        return (
+          <HeldArchiveFallbackDossier
+            project={project}
+            availableDepths={availableDepths}
+            activeDepth={activeDepth}
+            onChangeDepth={handleChangeDepth}
+          />
+        );
+    }
+  };
+
   return (
     <div className={styles.page}>
       <PersistentNav />
-      <main className={styles.main}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <Link to="/systems" className={styles.caseLink}>
-            ← Back to Systems
-          </Link>
-          <div className={styles.metaRow}>
-            <span>CASE STUDY // {project.index}</span>
-            <span
-              className={
-                project.collaboration === 'Collaborative' ? styles.badgeCollab : styles.badgeSolo
-              }
-            >
-              {project.collaboration}
-            </span>
-          </div>
-          <h1 className={styles.headline}>{project.title}</h1>
-          <p className={styles.supporting}>{project.tagline}</p>
-
-          {/* Direct Depth Selector */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.5rem' }}>
-            {(['understand', 'explore', 'investigate'] as DepthLevel[]).map((level) => (
-              <button
-                key={level}
-                type="button"
-                onClick={() => setDepth(level)}
-                aria-pressed={depth === level}
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.75rem',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.08em',
-                  padding: '0.5rem 1rem',
-                  borderRadius: 'var(--radius-sm)',
-                  border: `1px solid ${depth === level ? 'var(--accent-electric)' : 'var(--border-strong)'}`,
-                  backgroundColor: depth === level ? 'var(--accent-electric-dim)' : 'var(--bg-surface)',
-                  color: 'var(--text-primary)',
-                  cursor: 'pointer',
-                }}
-              >
-                {level}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {project.heroImage ? (
-          <img
-            src={project.heroImage}
-            alt={`${project.title} application interface`}
-            style={{
-              width: '100%',
-              height: 'auto',
-              borderRadius: 'var(--radius-sm)',
-              border: '1px solid var(--border-subtle)',
-              display: 'block',
-            }}
-          />
-        ) : (
-          <div className={styles.assetPlate}>{project.assetPlaceholder}</div>
-        )}
-
-        <div className={styles.twoCol}>
-          {SECTION_LABELS.map(({ key, title }) => (
-            <section key={key} className={styles.projectCard}>
-              <h2 className={styles.projectTitle} style={{ fontSize: '1.15rem' }}>
-                {title}
-              </h2>
-              <p className={styles.projectDesc}>{project.sections[key][depth]}</p>
-            </section>
-          ))}
-        </div>
-      </main>
+      {renderDossier()}
     </div>
   );
 };

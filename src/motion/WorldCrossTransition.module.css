@@ -1,0 +1,331 @@
+.portalRoot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 58px;
+  z-index: 35;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+/* Subtle chamber mist visible only through the cutout during reverse before incoming copy clears. */
+.interiorGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.interiorGlowSystems {
+  background:
+    radial-gradient(
+      ellipse 78% 48% at 46% var(--wc-center, 41%),
+      rgba(0, 184, 230, 0.16) 0%,
+      rgba(8, 38, 56, 0.14) 46%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 184, 230, 0.03) 0%,
+      rgba(0, 184, 230, 0.08) var(--wc-center, 41%),
+      transparent 100%
+    );
+}
+
+.interiorGlowPerspectives {
+  background: none;
+}
+
+/* Single screen-aligned mask whose clip-path cutout and seam positions share one progress variable. */
+.apertureMask {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  perspective: 920px;
+  perspective-origin: 48% 50%;
+  will-change: clip-path, opacity;
+}
+
+/* Distinct spatial void behind the receding slab so detachment & depth read unmistakably. */
+.apertureMaskForward {
+  background:
+    radial-gradient(
+      ellipse 92% 84% at 28% 50%,
+      rgba(16, 36, 54, 0.92) 0%,
+      #070a10 52%,
+      #020305 100%
+    );
+}
+
+.apertureMaskReverse {
+  background:
+    radial-gradient(
+      ellipse 92% 84% at 62% 48%,
+      rgba(42, 18, 24, 0.78) 0%,
+      #08060a 52%,
+      #020305 100%
+    );
+}
+
+/* Holds the real cloned departing viewport (exact scrollY) and applies dimensional retreat. */
+.outgoingPlane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #090a0d;
+  border-radius: 2px;
+  transform-style: preserve-3d;
+  transform-origin: 38% 50%;
+  will-change: transform, opacity;
+}
+
+.outgoingPlaneForward {
+  box-shadow:
+    0 36px 104px rgba(0, 0, 0, 0.88),
+    0 0 36px rgba(0, 184, 230, 0.2);
+}
+
+/* For Perspectives -> Systems, keep the Observer completely flat & un-tilted; calm Z pullback only. */
+.outgoingPlaneFlat {
+  transform-origin: center center;
+  box-shadow:
+    0 34px 96px rgba(0, 0, 0, 0.86),
+    0 0 28px rgba(198, 40, 54, 0.14);
+}
+
+/* Architectural rim light & depth frame fading in as the departing slab detaches from viewport edges. */
+.slabFrame {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.slabFrameElectric {
+  border: 1px solid rgba(0, 184, 230, 0.42);
+  background:
+    linear-gradient(to right, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) top left / 22px 1px no-repeat,
+    linear-gradient(to bottom, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) top left / 1px 22px no-repeat,
+    linear-gradient(to left, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) top right / 22px 1px no-repeat,
+    linear-gradient(to bottom, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) top right / 1px 22px no-repeat,
+    linear-gradient(to right, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) bottom left / 22px 1px no-repeat,
+    linear-gradient(to top, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) bottom left / 1px 22px no-repeat,
+    linear-gradient(to left, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) bottom right / 22px 1px no-repeat,
+    linear-gradient(to top, rgba(0, 184, 230, 0.72), rgba(0, 184, 230, 0.72)) bottom right / 1px 22px no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 225, 232, 0.08),
+    inset 0 0 54px rgba(0, 184, 230, 0.12);
+}
+
+.slabFrameCrimson {
+  border: 1px solid rgba(198, 40, 54, 0.34);
+  background:
+    linear-gradient(to right, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) top left / 22px 1px no-repeat,
+    linear-gradient(to bottom, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) top left / 1px 22px no-repeat,
+    linear-gradient(to left, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) top right / 22px 1px no-repeat,
+    linear-gradient(to bottom, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) top right / 1px 22px no-repeat,
+    linear-gradient(to right, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) bottom left / 22px 1px no-repeat,
+    linear-gradient(to top, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) bottom left / 1px 22px no-repeat,
+    linear-gradient(to left, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) bottom right / 22px 1px no-repeat,
+    linear-gradient(to top, rgba(198, 40, 54, 0.65), rgba(198, 40, 54, 0.65)) bottom right / 1px 22px no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 225, 232, 0.06),
+    inset 0 0 46px rgba(198, 40, 54, 0.08);
+}
+
+.cloneMainSlot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.cloneSubnavSlot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Localized atmospheric twilight band hugging the crossing center — avoids full-screen color flood. */
+.tonalBridge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.tonalToPerspectives {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 184, 230, 0.07) 0%,
+      rgba(10, 18, 28, 0.03) calc(var(--wc-center, 52%) - 24%),
+      rgba(198, 40, 54, 0.14) calc(var(--wc-center, 52%) - 6%),
+      rgba(198, 40, 54, 0.21) var(--wc-center, 52%),
+      rgba(140, 32, 48, 0.13) calc(var(--wc-center, 52%) + 8%),
+      rgba(10, 14, 22, 0.03) calc(var(--wc-center, 52%) + 26%),
+      rgba(0, 184, 230, 0.05) 100%
+    ),
+    radial-gradient(
+      ellipse 56% 32% at 68% var(--wc-center, 52%),
+      rgba(198, 40, 54, 0.16) 0%,
+      transparent 100%
+    );
+}
+
+.tonalToSystems {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(198, 40, 54, 0.05) 0%,
+      rgba(18, 12, 18, 0.02) calc(var(--wc-center, 41%) - 24%),
+      rgba(0, 184, 230, 0.12) calc(var(--wc-center, 41%) - 6%),
+      rgba(0, 184, 230, 0.19) var(--wc-center, 41%),
+      rgba(0, 130, 170, 0.11) calc(var(--wc-center, 41%) + 8%),
+      rgba(8, 14, 22, 0.02) calc(var(--wc-center, 41%) + 26%),
+      rgba(198, 40, 54, 0.04) 100%
+    ),
+    radial-gradient(
+      ellipse 56% 32% at 36% var(--wc-center, 41%),
+      rgba(0, 184, 230, 0.14) 0%,
+      transparent 100%
+    );
+}
+
+/* Locked horizon seams driven by the EXACT same topPct / bottomPct floats as .apertureMask clip-path. */
+.seamTop,
+.seamBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  will-change: top, opacity;
+}
+
+.seamTop {
+  transform: translateY(-50%);
+}
+
+.seamBottom {
+  transform: translateY(-50%);
+}
+
+/* Soft penumbra feather strictly facing back into the receding mask — never washes over incoming art. */
+.seamTop::before,
+.seamBottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28px;
+  pointer-events: none;
+}
+
+.seamTop::before {
+  bottom: 0;
+}
+
+.seamBottom::before {
+  top: 0;
+}
+
+.seamCrimson {
+  background: linear-gradient(
+    90deg,
+    rgba(198, 40, 54, 0.06) 0%,
+    rgba(198, 40, 54, 0.72) 20%,
+    rgba(232, 200, 206, 0.68) 50%,
+    rgba(198, 40, 54, 0.72) 80%,
+    rgba(198, 40, 54, 0.06) 100%
+  );
+  box-shadow: 0 0 10px rgba(198, 40, 54, 0.42);
+}
+
+.seamCrimson.seamTop::before {
+  background: linear-gradient(to top, rgba(198, 40, 54, 0.17) 0%, transparent 100%);
+}
+
+.seamCrimson.seamBottom::before {
+  background: linear-gradient(to bottom, rgba(198, 40, 54, 0.17) 0%, transparent 100%);
+}
+
+.seamElectric {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 184, 230, 0.06) 0%,
+    rgba(0, 184, 230, 0.72) 20%,
+    rgba(216, 238, 246, 0.68) 50%,
+    rgba(0, 184, 230, 0.72) 80%,
+    rgba(0, 184, 230, 0.06) 100%
+  );
+  box-shadow: 0 0 10px rgba(0, 184, 230, 0.42);
+}
+
+.seamElectric.seamTop::before {
+  background: linear-gradient(to top, rgba(0, 184, 230, 0.17) 0%, transparent 100%);
+}
+
+.seamElectric.seamBottom::before {
+  background: linear-gradient(to bottom, rgba(0, 184, 230, 0.17) 0%, transparent 100%);
+}
+
+@media (max-width: 1024px) {
+  .apertureMask {
+    perspective: 980px;
+  }
+}
+
+@media (max-width: 768px) {
+  .apertureMask {
+    perspective: 880px;
+    perspective-origin: 50% 44%;
+  }
+
+  .outgoingPlane {
+    transform-origin: 50% 44%;
+  }
+
+  .outgoingPlaneFlat {
+    transform-origin: center center;
+  }
+
+  .seamTop::before,
+  .seamBottom::before {
+    height: 18px;
+  }
+
+  .seamCrimson {
+    box-shadow: 0 0 8px rgba(198, 40, 54, 0.36);
+  }
+
+  .seamElectric {
+    box-shadow: 0 0 8px rgba(0, 184, 230, 0.36);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portalRoot {
+    display: none !important;
+  }
+}
+
+@media print {
+  .portalRoot {
+    display: none !important;
+  }
+}
